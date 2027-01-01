@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #1a1a1a; }
+.app { max-width: 1100px; margin: 0 auto; padding: 24px; }
+header h1 { margin: 0; }
+.subtitle { color: #666; margin-top: 4px; }
+.error { background: #fdecea; color: #c62828; padding: 12px; border-radius: 6px; margin: 16px 0; }
+.layout { display: grid; grid-template-columns: 360px 1fr; gap: 16px; margin-top: 20px; }
+.review-list { list-style: none; margin: 0; padding: 0; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e4e4e7; }
+.review-list li { padding: 12px 14px; border-bottom: 1px solid #eee; cursor: pointer; }
+.review-list li:hover { background: #f0f2f5; }
+.review-list li.active { background: #e8f0fe; }
+.row-top { display: flex; align-items: center; gap: 8px; }
+.risk-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.title { font-weight: 600; }
+.row-meta { font-size: 12px; color: #666; margin-top: 4px; margin-left: 18px; }
+.flag-badge { color: #c62828; }
+.detail { background: white; border-radius: 8px; border: 1px solid #e4e4e7; padding: 20px; }
+.empty { color: #888; }
+.risk-line { color: #444; }
+.verdict-card, .flag-card { border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+.verdict-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.pill { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eee; }
+.pill.approve { background: #e6f4ea; color: #2e7d32; }
+.pill.request_changes { background: #fdecea; color: #c62828; }
+.pill.comment { background: #fff4e5; color: #ed6c02; }
+.score { margin-left: auto; color: #666; font-size: 13px; }
+.flag-card.critical { border-color: #c62828; background: #fdecea; }
+.flag-card.warning { border-color: #ed6c02; background: #fff4e5; }
+.flag-card.info { border-color: #ccc; }
+.flag-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.location { font-size: 12px; color: #666; }
+code { display: block; white-space: pre-wrap; font-size: 12px; background: #fafafa; padding: 6px; border-radius: 4px; }

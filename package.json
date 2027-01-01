@@ -1,0 +1,17 @@
+{
+  "name": "pr-guardian",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace=packages/server",
+    "dev:web": "npm run dev --workspace=packages/web",
+    "review": "npm run review --workspace=packages/server",
+    "eval": "npm run eval --workspace=packages/server",
+    "db:migrate": "npm run db:migrate --workspace=packages/server",
+    "db:studio": "npm run db:studio --workspace=packages/server"
+  }
+}

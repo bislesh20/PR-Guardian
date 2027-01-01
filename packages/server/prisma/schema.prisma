@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Review {
+  id             String   @id @default(cuid())
+  repoOwner      String
+  repoName       String
+  prNumber       Int
+  prTitle        String
+  prUrl          String
+  headSha        String
+  createdAt      DateTime @default(now())
+
+  riskLevel      String // low | medium | high
+  riskCategories String[] // security | performance | style | correctness
+
+  guardrailFlags GuardrailFlag[]
+  judgeVerdicts  JudgeVerdict[]
+
+  @@index([repoOwner, repoName, prNumber])
+}
+
+model GuardrailFlag {
+  id         String   @id @default(cuid())
+  review     Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  reviewId   String
+  pattern    String // name of the heuristic/rule that matched
+  location   String // e.g. "pr_description", "comment:123", "diff:path/to/file.ts:42"
+  excerpt    String
+  severity   String // info | warning | critical
+  createdAt  DateTime @default(now())
+}
+
+model JudgeVerdict {
+  id          String   @id @default(cuid())
+  review      Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  reviewId    String
+  model       String // which LLM judged (e.g. claude-sonnet-5-6)
+  rubricName  String
+  score       Int // 0-100
+  verdict     String // approve | request_changes | comment
+  rationale   String
+  rawResponse Json
+  createdAt   DateTime @default(now())
+}
